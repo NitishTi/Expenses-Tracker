@@ -1,5 +1,7 @@
 import argparse
 import shlex
+
+ji = 1500
 x = []
 def add_inc(name,qty,rate):
     y = {
@@ -22,19 +24,18 @@ def show_inc():
 def udhari():
     udhari = 0
 
-    udhari = sum(map(lambda i : i['qty'] * i['rate'], filter(lambda i : i['name'] != 'c/s',x)))
+    udhari = (i["amount"] for i in x if i["name"] != "c/s")
 
-    return udhari
+    return sum(udhari)
 
 
 
 def calc_inc():
     amnt = 0
     
-    amnt = sum(map(lambda i : i['qty'] * i['rate'], filter(lambda i : i['name'] == 'c/s',x)))
+    amnt = (i["amount"] for i in x if i["name"] == "c/s")
 
-
-    return amnt
+    return sum(amnt)
 
 
 parser = argparse.ArgumentParser(description='Adding Income')
@@ -55,30 +56,26 @@ sub_parser.add_parser('udhari')
 sub_parser.add_parser('exit')
 
 
+def main():
+    while True:
+        try:
+            user_input = input('> ')
+            args = parser.parse_args(shlex.split(user_input))
+            if args.command == 'add':
+                add_inc(args.name, args.qty, args.rate)
+            elif args.command == 'show':
+                print(show_inc())
+            elif args.command == 'calculate':
+                print('Total Cash Sales: ', calc_inc())
+            elif args.command == 'udhari':
+                print('Total Udhari Sales: ', udhari())
+            elif args.command == 'exit':
+                break
+        except Exception as e:
+            print(f"Error: {e}")
 
-
-while True:
-    
-
-    command = input('enter command: ')
-
-    args = parser.parse_args(shlex.split(command))
-
-    if args.command == 'add':
-        add_inc(args.name, args.qty, args.rate)
-    elif args.command == 'show':
-        if x != []:
-            print(show_inc())
-        else:
-            print('Please Add something')
-    elif args.command == 'calculate':
-        print(calc_inc())
-    elif args.command == 'udhari':
-        print(udhari())
-    elif args.command == 'exit':
-        break
-    else:
-        print('Invalid Command')
+if __name__ == '__main__':
+    main()
 
 
 

@@ -2,7 +2,6 @@ from datetime import date
 import income
 
 
-
 expenses_lst = []
 
 
@@ -49,5 +48,6 @@ add_expenses('vehcile-repair','bike',500)
 add_expenses('health','medicine',400)
 add_expenses('cia','amnt',15000)
 
-show_expenses()
-show_savedinc()
+#print(income.calc_inc())
+#show_expenses()
+#show_savedinc()
