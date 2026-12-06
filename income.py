@@ -1,8 +1,28 @@
 import argparse
 import shlex
+import json
+import os 
 
-ji = 1500
-x = []
+folder = os.path.dirname(os.path.abspath(__file__))
+file_path = os.path.join(folder, 'income.json')
+
+def load_data():
+    if os.path.exists(file_path):
+        with open(file_path, 'r') as file:
+            return json.load(file)
+    return []
+
+x = load_data()
+
+
+def dele_file():
+    try:
+        os.remove(file_path)
+        return "File Deleted"
+    except FileNotFoundError:
+        return "File does not exist."
+
+
 def add_inc(name,qty,rate):
     y = {
         'name' : name,
@@ -11,6 +31,9 @@ def add_inc(name,qty,rate):
         'amount' : qty * rate
     }
     x.append(y)
+    with open(file_path, 'w') as file:
+        json.dump(x, file, indent=4)
+
 
 def show_inc():
     n = input('enter n:' )
@@ -55,6 +78,8 @@ sub_parser.add_parser('udhari')
 
 sub_parser.add_parser('exit')
 
+sub_parser.add_parser('delete_file')
+
 
 def main():
     while True:
@@ -69,6 +94,8 @@ def main():
                 print('Total Cash Sales: ', calc_inc())
             elif args.command == 'udhari':
                 print('Total Udhari Sales: ', udhari())
+            elif args.command == "delete_file":
+                print(dele_file())
             elif args.command == 'exit':
                 break
         except Exception as e:
